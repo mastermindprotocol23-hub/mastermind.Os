@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1b1f1d"><title>Maison Kitchen Display</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2421;--mut:#6b716d;--bd:#e5e2da;--g:#1f5a3f;--gold:#b8924a;--red:#b3402f;--amb:#d08a2e;--note:#f6e3a8;--noteink:#5a4300;color-scheme:light}
+html[data-theme=dark]{color-scheme:dark;--bg:#08090b;--card:#131418;--ink:#f5f5f7;--mut:#c0c1c6;--bd:#292b31;--g:#3f9a6b;--gold:#d3b574;--red:#f08a80;--amb:#e3a24a;--note:#4a3d17;--noteink:#f6e3a8}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom,0px)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--bd);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 0}
+.bar{display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--gold);color:#1b1f1d;display:grid;place-items:center;font-weight:700;flex:none}
+.bar h1{font-size:17px;font-weight:600;line-height:1.2}
+.bar small{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--g)}.dot.off{background:var(--red)}
+.sp{flex:1}
+.clock{font:600 16px ui-monospace,Menlo,monospace}
+.ib{width:40px;height:40px;border:1px solid var(--bd);background:var(--card);border-radius:10px;display:grid;place-items:center;font-size:17px}
+.ib[aria-pressed=false]{opacity:.55}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--bd);background:var(--card);border-radius:99px;padding:7px 14px;white-space:nowrap;min-height:38px}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.pg{padding:14px 16px 28px;max-width:1500px;margin:auto}
+.kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;align-items:start}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;box-shadow:0 1px 2px #0000000d}
+.kt{border-left:6px solid var(--gold);display:flex;flex-direction:column;gap:10px}
+.kt.cook{border-left-color:var(--amb)}.kt.rdy{border-left-color:var(--g)}
+.kt.late{border-left-color:var(--red);box-shadow:0 0 0 2px #b3402f40}
+.kt.fresh{animation:fl 1.6s ease 2}
+@keyframes fl{50%{box-shadow:0 0 0 4px var(--gold)}}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.hd b{font-size:18px}.mut{color:var(--mut);font-size:13px}
+.tm{font:700 19px ui-monospace,Menlo,monospace;text-align:right}.kt.late .tm{color:var(--red)}
+.bg{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:500}.ok{background:#e6f0ea;color:#1f5a3f}.wr{background:#f6ecd8;color:#8a6a2a}
+html[data-theme=dark] .ok{background:#17301f;color:#9fe0b8}html[data-theme=dark] .wr{background:#3a2f14;color:#f0cf8a}
+.ks{font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px}
+.ks-new{background:#f6ecd8;color:#8a6a2a}.ks-cooking{background:#f9e6cc;color:#8a5200}.ks-ready{background:#e6f0ea;color:#1f5a3f}
+html[data-theme=dark] .ks-new{background:#3a2f14;color:#f0cf8a}html[data-theme=dark] .ks-cooking{background:#40290c;color:#f5c07a}html[data-theme=dark] .ks-ready{background:#17301f;color:#9fe0b8}
+.kl{display:flex;gap:10px;align-items:center;width:100%;padding:10px;border:0;border-radius:11px;background:color-mix(in srgb,currentColor 7%,transparent);text-align:left;min-height:64px}
+.kl .q{font-weight:700;font-size:20px;min-width:34px}
+.th{width:60px;height:60px;border-radius:9px;object-fit:cover;flex:none;background:var(--bd)}
+.ph{display:grid;place-items:center;color:var(--mut);font-weight:700;font-size:20px}
+.kl .in{flex:1;min-width:0}.kl .in b{display:block;font-size:16px}
+.kl .ds{display:block;color:var(--mut);font-size:12px}
+.kl .pr{text-align:right;flex:none;font-weight:600}.kl .pr small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.kl.done{opacity:.45}.kl.done b{text-decoration:line-through}
+.kn{display:inline-block;margin-top:3px;padding:2px 8px;border-radius:6px;background:var(--note);color:var(--noteink);font-size:13px;font-weight:600}
+.md{display:inline-block;margin:3px 4px 0 0;padding:1px 8px;border-radius:99px;border:1px solid var(--bd);font-size:12px}
+.info{font-size:13px;display:grid;gap:2px;padding:8px 10px;border:1px dashed var(--bd);border-radius:9px}
+.tot{border-top:1px solid var(--bd);padding-top:8px;display:grid;gap:3px;font-size:13px}
+.tot div{display:flex;justify-content:space-between}.tot .gt{font-size:17px;font-weight:700}
+.acts{display:flex;gap:8px}
+.btn{flex:1;min-height:52px;border-radius:9px;border:1px solid var(--bd);background:var(--card);font-size:16px;font-weight:600}
+.bp{background:var(--g);border-color:var(--g);color:#fff}.btn:active{transform:scale(.97)}
+.btn.sq{flex:0 0 56px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 16px}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}
+#toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:grid;gap:8px;width:max-content;max-width:92vw}
+.ts{background:#1b1f1d;color:#fff;padding:10px 14px;border-radius:8px}.ts.e{background:var(--red);color:#fff}
+@media(max-width:600px){.pg{padding:12px}.top{padding-left:12px;padding-right:12px}.kg{grid-template-columns:1fr}.clock{display:none}.hd b{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.kt.fresh{animation:none}}
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('maison_theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script src="config.js"></script>
+<script src="turso.js"></script>
+</head><body>
+<header class="top">
+ <div class="bar">
+  <div class="logo" id="logo">M</div>
+  <div><h1 id="ttl">Kitchen Display</h1><small><i class="dot off" id="dot"></i><span id="stat">Connecting…</span></small></div>
+  <div class="sp"></div><div class="clock" id="clk"></div>
+  <button class="ib" id="bSnd" aria-label="Sound alert" aria-pressed="true">🔔</button>
+  <button class="ib" id="bTh" aria-label="Switch light or dark theme">◐</button>
+  <button class="ib" id="bFs" aria-label="Full screen">⛶</button>
+ </div>
+ <div class="chips" id="tabs" role="tablist"></div>
+</header>
+<main class="pg"><div class="kg" id="kb"></div></main>
+<div id="toasts" aria-live="polite"></div>
+<script>
+const LS='maison_pos_v2',TH='maison_theme',SN='maison_kds_sound';
+const $=s=>document.querySelector(s),TY={dine:'Dine-in',take:'Takeaway',deliv:'Delivery'};
+const ld=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+let S=null,raw=null,tab='all',known=null,fresh=new Set(),snd=ld(SN)!=='off',AC=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PM={cash:'Cash',card:'Card',mobile:'Mobile payment'};
+const fmt=c=>((S&&S.set&&S.set.cur)||'')+((+c||0)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+/* Food pictures sync from Turso Edge Database */
+let IMG={},IK={};
+async function loadImgs(){
+ let ch=false;
+ if(window.turso&&window.turso.isConfigured()){
+  try{
+   const cImgs=await window.turso.loadAllImages();
+   for(const k in cImgs){
+    if(cImgs[k]&&IMG[k]!==cImgs[k]){
+     IMG[k]=cImgs[k];
+     ch=true;
+    }
+   }
+  }catch(_){}
+ }
+ try{
+  const q=indexedDB.open('maison_img',1);
+  await new Promise(res=>{
+   q.onerror=()=>res();
+   q.onsuccess=()=>{
+    const db=q.result;
+    if(!db.objectStoreNames.contains('i')){try{db.close()}catch(e){}return res()}
+    const st=db.transaction('i','readonly').objectStore('i'),kr=st.getAllKeys();
+    kr.onerror=()=>{try{db.close()}catch(e){}res()};
+    kr.onsuccess=()=>{
+     const keys=kr.result;
+     let n=keys.length;if(!n){try{db.close()}catch(e){}return res()}
+     keys.forEach(k=>{
+      const g=st.get(k);
+      const f=()=>{if(!--n){try{db.close()}catch(e){}res()}};
+      g.onerror=f;
+      g.onsuccess=()=>{
+       const b=g.result;
+       if(b&&!IMG[k]){IMG[k]=URL.createObjectURL(b);ch=true}
+       f();
+      };
+     });
+    };
+   };
+  });
+ }catch(e){}
+ return ch;
+}
+const prodOf=i=>S&&(S.prods||[]).find(p=>p.id===i.pid);
+const imgOf=i=>{const p=prodOf(i);return IMG[i.pid]||(p&&p.img)||''};
+const kst=o=>o.st==='ready'?'ready':(o.kst==='cooking'?'cooking':'new'),kAt=o=>o.sentAt||o.at;
+const kEl=ms=>{ms=Math.max(0,ms);return Math.floor(ms/6e4)+':'+String(Math.floor(ms/1e3)%60).padStart(2,'0')};
+function toast(m,e){const t=document.createElement('div');t.className='ts'+(e?' e':'');t.textContent=m;$('#toasts').append(t);setTimeout(()=>t.remove(),2600)}
+function beep(){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.frequency.value=880;g.gain.setValueAtTime(.25,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.6);o.start();o.stop(AC.currentTime+.6)}catch(e){}}
+async function read(){
+ if(window.turso){
+  try{
+   const res=await window.turso.loadState();
+   if(res&&res.data&&Array.isArray(res.data.orders)){
+    S=res.data;
+    const isCloud=res.source==='turso'||(window.turso.isConfigured()&&window.turso.isConnected);
+    $('#dot').className='dot';
+    $('#stat').textContent='Live · '+(isCloud?'Turso Cloud Synced':'Synced with POS');
+    return true;
+   }
+  }catch(_){}
+ }
+ try{
+  const r=localStorage.getItem(LS);
+  if(r){
+   const d=JSON.parse(r);
+   if(d&&Array.isArray(d.orders)){
+    S=d;
+    $('#dot').className='dot';
+    $('#stat').textContent='Live · Synced with POS';
+    return true;
+   }
+  }
+ }catch(_){}
+ return false;
+}
+const list=()=>S&&Array.isArray(S.orders)?S.orders.filter(o=>o.st==='preparing'||o.st==='ready').sort((a,b)=>kAt(a)-kAt(b)):[];
+async function mutate(id,fn){
+ if(!S||!Array.isArray(S.orders)){
+  toast('No orders available. Reconnecting…',1);
+  await read();
+  return render();
+ }
+ const o=S.orders.find(x=>x.id===id);
+ if(!o){
+  toast('Order not found. Reloading…',1);
+  await read();
+  return render();
+ }
+ fn(o,S);
+ render();
+ if(window.turso){
+  try{
+   await window.turso.saveState(S);
+  }catch(e){
+   console.warn('Sync issue:',e.message);
+  }
+ }
+}
+const ACT={
+ cooking:(o)=>{const at=Date.now();o.kst='cooking';o.st='preparing';o.items.forEach(i=>{i.prepStatus='preparing';i.prepStartedAt=i.prepStartedAt||at})},
+ recall:(o)=>{const at=Date.now();o.kst='cooking';o.st='preparing';o.items.forEach(i=>{i.prepStatus='preparing';i.prepStartedAt=i.prepStartedAt||at;i.readyQty=0;i.prepReadyAt=null})},
+ ready:(o)=>{const at=Date.now();o.kst='cooking';o.st='ready';o.items.forEach(i=>{i.prepStatus='ready';i.readyQty=i.qty;i.prepReadyAt=at})},
+ completed:(o,d)=>{const at=Date.now();o.st='completed';o.completedAt=at;o.items.forEach(i=>{i.prepStatus='served';i.readyQty=i.servedQty=i.qty});const t=(d.tables||[]).find(t=>t.id===o.tid);if(t&&t.aid===o.id){t.st='available';t.aid=null}}};
+function ticket(o){const t=(S.tables||[]).find(x=>x.id===o.tid),k=kst(o),lim=Math.max(10,...o.items.map(i=>i.prepTime||0)),late=k!=='ready'&&(Date.now()-kAt(o))/6e4>lim,c=o.cust||{};
+ const b=k==='new'?`<button class="btn bp" data-a="cooking" data-id="${o.id}">▶ Start cooking</button>`:k==='cooking'?`<button class="btn bp" data-a="ready" data-id="${o.id}">✔ Mark ready</button>`:`<button class="btn bp" data-a="completed" data-id="${o.id}">Served ✓</button><button class="btn sq" data-a="recall" data-id="${o.id}" aria-label="Back to cooking">↩</button>`;
+ const msg={new:'NEW · tap Start cooking',cooking:'COOKING · tap each dish when done',ready:'READY · hand over to the customer'}[k];
+ const cat=i=>{const p=prodOf(i),ct=p&&(S.cats||[]).find(x=>x.id===p.cat);return ct?ct.name:''};
+ const rows=o.items.map((i,x)=>{const u=imgOf(i),p=prodOf(i),ds=p&&p.desc,ct=cat(i),line=i.line!=null?i.line:i.unit*i.qty;
+  return `<button type="button" class="kl ${(i.readyQty||0)>=i.qty?'done':''}" data-a="item" data-id="${o.id}" data-i="${x}"><span class="q">${i.qty}×</span>${u?`<img class="th" src="${esc(u)}" alt="">`:`<span class="th ph">${esc((i.name||'?').charAt(0).toUpperCase())}</span>`}<span class="in"><b>${esc(i.name)}</b>${ct?`<span class="ds">${esc(ct)}${i.prepTime?' · '+i.prepTime+' min':''}</span>`:''}${ds?`<span class="ds">${esc(ds)}</span>`:''}${(i.mods||[]).map(m=>`<span class="md">+ ${esc(m)}</span>`).join('')}${i.note?`<div class="kn">📝 ${esc(i.note)}</div>`:''}</span><span class="pr">${fmt(line)}<small>${i.qty>1?i.qty+' × '+fmt(i.unit):fmt(i.unit)+' each'}</small></span></button>`}).join('');
+ const info=[c.name?`👤 ${esc(c.name)}`:'',c.phone?`📞 ${esc(c.phone)}`:'',c.addr?`📍 ${esc(c.addr)}`:''].filter(Boolean);
+ const tot=`<div class="tot"><div><span>Subtotal</span><span>${fmt(o.sub)}</span></div>${o.disc?`<div><span>Discount</span><span>− ${fmt(o.disc)}</span></div>`:''}${o.tax?`<div><span>${esc((S.set&&S.set.taxName)||'Tax')}</span><span>${fmt(o.tax)}</span></div>`:''}<div class="gt"><span>Total</span><span>${fmt(o.total)}</span></div><div class="mut"><span>${o.pay==='unpaid'?'Payment pending':'Paid · '+esc(PM[o.pm]||o.pm||'')}</span><span>${o.items.reduce((a,i)=>a+i.qty,0)} item(s)</span></div></div>`;
+ return `<article class="card kt ${k==='cooking'?'cook':k==='ready'?'rdy':''} ${late?'late':''} ${fresh.has(o.id)?'fresh':''}"><div class="hd"><div><b>${t?esc(t.name):TY[o.type]||''}</b><div class="mut">${esc(o.no)} · ${TY[o.type]||''} · ${new Date(kAt(o)).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</div></div><div><div class="tm" data-at="${kAt(o)}">${kEl(Date.now()-kAt(o))}</div>${o.pay==='unpaid'?'<span class="bg wr">Unpaid</span>':'<span class="bg ok">Paid</span>'}</div></div><div class="ks ks-${k}">${msg}</div>${info.length?`<div class="info">${info.map(x=>`<div>${x}</div>`).join('')}</div>`:''}${rows}${tot}<div class="acts">${b}</div></article>`}
+function render(){const l=list(),c={new:0,cooking:0,ready:0};l.forEach(o=>c[kst(o)]++);
+ const ids=new Set(l.filter(o=>kst(o)==='new').map(o=>o.id));
+ if(known){const add=[...ids].filter(i=>!known.has(i));if(add.length){add.forEach(i=>fresh.add(i));setTimeout(()=>add.forEach(i=>fresh.delete(i)),4000);beep();toast('New kitchen order!')}}
+ known=S?ids:null;
+ $('#tabs').innerHTML=[['all','All',l.length],['new','New',c.new],['cooking','Cooking',c.cooking],['ready','Ready',c.ready]].map(t=>`<button class="chip ${tab===t[0]?'on':''}" role="tab" aria-selected="${tab===t[0]}" data-a="tab" data-v="${t[0]}">${t[1]} · ${t[2]}</button>`).join('');
+ const v=l.filter(o=>tab==='all'||kst(o)===tab),nm=S&&S.set&&S.set.name;
+ $('#ttl').textContent=nm?nm+' · Kitchen':'Kitchen Display';$('#logo').textContent=(nm||'M').trim().charAt(0).toUpperCase()||'M';
+ const cfg=window.turso&&window.turso.isConfigured();
+ const isLive=Boolean(S);
+ $('#dot').className='dot'+(isLive?'':' off');
+ if(cfg&&window.turso.isConnected){$('#stat').textContent='Live · Turso Cloud Synced'}
+ else if(isLive){$('#stat').textContent='Live · Synced with POS'}
+ else{$('#stat').textContent='Waiting for POS orders…'}
+ $('#kb').innerHTML=!isLive?'<div class="card empty"><b>No orders yet</b><p class="mut" style="margin:8px 0 14px">Open the POS Terminal (index.html) to create customer orders. They will appear here instantly.</p></div>':v.length?v.map(ticket).join(''):'<div class="card empty"><b>No tickets here</b>Orders sent from the POS appear instantly.</div>';
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,id=t.dataset.id;
+ if(a==='tab'){tab=t.dataset.v;render()}
+ else if(a==='item')mutate(id,o=>{const i=o.items[+t.dataset.i];if(i)i.readyQty=(i.readyQty||0)>=i.qty?0:i.qty});
+ else if(ACT[a]){mutate(id,ACT[a]);if(a==='ready')toast('Marked ready')}});
+async function sync(){
+ if(await read()){
+  render();
+  loadImgs().then(c=>{if(c)render()});
+ }
+}
+addEventListener('storage',e=>{if(e.key===TH)document.documentElement.dataset.theme=e.newValue==='dark'?'dark':'light'});
+addEventListener('focus',()=>{sync()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){sync();wake()}});
+setInterval(()=>{document.querySelectorAll('.tm').forEach(e=>e.textContent=kEl(Date.now()-e.dataset.at));$('#clk').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})},1000);
+$('#bSnd').onclick=()=>{snd=!snd;try{localStorage.setItem(SN,snd?'on':'off')}catch(e){}$('#bSnd').setAttribute('aria-pressed',snd);$('#bSnd').textContent=snd?'🔔':'🔕';if(snd)beep();toast(snd?'Sound alert on':'Sound alert off')};
+$('#bTh').onclick=()=>{const m=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=m;try{localStorage.setItem(TH,m)}catch(e){}};
+$('#bFs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()};
+let WL=null;async function wake(){try{if(navigator.wakeLock&&!WL)WL=await navigator.wakeLock.request('screen'),WL.addEventListener('release',()=>WL=null)}catch(e){}}
+$('#bSnd').setAttribute('aria-pressed',snd);$('#bSnd').textContent=snd?'🔔':'🔕';
+if(window.turso){
+ window.turso.onSync((newData)=>{
+  S=newData;
+  render();
+  loadImgs().then(c=>{if(c)render()});
+ });
+ window.turso.startPolling(2000);
+}
+sync().then(()=>{render();loadImgs().then(c=>{if(c)render()})});
+wake();
+</script></body></html>
